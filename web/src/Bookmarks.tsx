@@ -426,7 +426,7 @@ export function Bookmarks() {
         </div>
         <div className="form-actions">
           <button className="button-primary" type="submit" disabled={submitting}>
-            Save bookmark
+            Add bookmark
           </button>
           {submitError && (
             <p className="banner banner-error" role="alert">

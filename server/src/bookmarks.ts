@@ -85,7 +85,7 @@ const newBookmarkSchema = z.object({
   url: z
     .string({ error: "URL is required" })
     .trim()
-    .pipe(z.url({ protocol: /^https?$/, error: "URL must be a valid http:// or https:// address" })),
+    .pipe(z.url({ protocol: /^(https?|ftp)$/, error: "URL must be a valid http:// or https:// address" })),
   title: z
     .string({ error: "Title is required" })
     .trim()
