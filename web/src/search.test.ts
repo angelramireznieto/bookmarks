@@ -90,4 +90,11 @@ describe("matchesSearch (D26: the server's search rules)", () => {
     expect(matchesSearch(bm("Résumé", url, ["Résumé"]), "e")).toBe(false);
     expect(matchesSearch(bm("Résumé", url), "é")).toBe(true);
   });
+
+  it("F1: matches against the full stored url, including the #fragment, with # literal", () => {
+    const b = bm("T", "https://a.com/p#intro");
+    expect(matchesSearch(b, "intro")).toBe(true);
+    expect(matchesSearch(b, "#intro")).toBe(true);
+    expect(matchesSearch(b, "p#intro")).toBe(true);
+  });
 });
